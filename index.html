@@ -56,11 +56,11 @@
     }
     .top-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .dots { display: flex; gap: 4px; flex: 1; }
-    .dot { height: 5px; flex: 1; border-radius: 99px; background: #eedad8; }
+    .dot { height: 5px; flex: 1; border-radius: 99px; background: #eedad8; transition: 0.25s; }
     .dot.active { background: var(--pink-deep); }
     .page-num { font-family: 'Caveat', cursive; font-size: 18px; color: var(--brown); font-weight: 700; }
 
-    .page { display: none; flex-direction: column; flex-grow: 1; justify-content: center; position: relative; animation: fade 0.4s ease; }
+    .page { display: none; flex-direction: column; flex-grow: 1; justify-content: center; position: relative; animation: fade 0.35s ease; }
     .page.active { display: flex; }
     @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -147,7 +147,7 @@
   </style>
 </head>
 <body>
-  <div class="scrapbook">
+  <div class="scrapbook" id="book">
     <div class="top-bar">
       <div class="dots" id="dots"></div>
       <div class="page-num" id="pageNum">1 / 10</div>
@@ -196,9 +196,9 @@
       <p>Fresh tulips are rare around here, so I made a garden that stays forever. <strong>Tap each sprout below:</strong></p>
       <div class="garden">
         <div class="sprouts">
-          <div class="sprout" onclick="bloom(this, 1)">🌱</div>
-          <div class="sprout" onclick="bloom(this, 2)">🌱</div>
-          <div class="sprout" onclick="bloom(this, 3)">🌱</div>
+          <div class="sprout" onclick="bloom(this)">🌱</div>
+          <div class="sprout" onclick="bloom(this)">🌱</div>
+          <div class="sprout" onclick="bloom(this)">🌱</div>
         </div>
         <p id="gardenMsg" style="font-size:13px; margin:6px 0 0; color:var(--pink-deep); font-weight:600;">3 pink tulips waiting for the birthday girl...</p>
       </div>
